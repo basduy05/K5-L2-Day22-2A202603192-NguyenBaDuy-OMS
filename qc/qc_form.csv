@@ -1,9 +1,9 @@
 item,question,answer,evidence,reviewer
-1,Mọi person kể cả trẻ đã có box?,,,Phạm Mạnh Hùng
-2,Mọi child_seat kể cả ghế trống đã có box?,,,Hoàng Nhật Anh
-3,Seat đúng seat map và trùng ghế có lý do?,,,Nguyễn Đức Cường
-4,Age có căn cứ và ca nghi trẻ đã can_review?,,,Phạm Mạnh Hùng
-5,Belt khớp bằng chứng nhìn thấy?,,,Hoàng Nhật Anh
-6,Item đủ cỡ và không phải bộ phận xe?,,,Nguyễn Đức Cường
-7,Box ôm phần nhìn thấy và occluded đúng?,,,Nguyễn Đức Cường
-8,Đã lưu và export XML đủ thuộc tính?,,,Nguyễn Bá Duy
+1,Mọi person kể cả trẻ đã có box?,yes,"Đã kiểm đủ 20 ảnh OMS (after: 19 person gồm 12 adult và 7 child; 0 ERROR). Đối chiếu 5 ảnh gán đôi (w08, w11, w13, w15, w17) đồng thuận 100% số person; d22_wa05.jpg không có người.",Phạm Mạnh Hùng
+2,Mọi child_seat kể cả ghế trống đã có box?,yes,"20 ảnh OMS có 15 child_seat (10 S3, 5 S5) gồm cả ghế trống như d22_wa05.jpg, d22_wa16.jpg, d22_wa17.jpg (S5), d22_wa18.jpg (S5), d22_wa20.jpg (S3). Đối chiếu w08, w13, w15, w17 khớp 100%.",Hoàng Nhật Anh
+3,Seat đúng seat map và trùng ghế có lý do?,yes,"Toàn bộ 38 box thuộc S3/S5 theo zoe_rear_v1 (0 lỗi E_SEAT_LAYOUT, 0 R_DUP_SEAT). Đã sửa item d22_wa12.jpg từ S3 sang S5 và Pose d22_wa03.jpg từ S3 sang S5 (xem review_log.csv).",Nguyễn Đức Cường
+4,Age có căn cứ và ca nghi trẻ đã can_review?,yes,"Cả 7 ca trẻ (w04, w08, w13, w15, w17, w18, w20) đều gán age=child và can_review=true. Đã sửa 3 cảnh báo R_CHILD_REVIEW_FLAG ở w04, w13, w15; bản after còn đúng 7 R_PENDING hợp lệ.",Phạm Mạnh Hùng
+5,Belt khớp bằng chứng nhìn thấy?,yes,"Đã soát 19 box person trên 20 ảnh theo bằng chứng dây chéo vai–hông; toàn bộ 19 person có căn cứ not_fastened và đồng thuận 100% trên cả 5 ảnh gán đôi (w08, w11, w13, w15, w17).",Hoàng Nhật Anh
+6,Item đủ cỡ và không phải bộ phận xe?,yes,"20 ảnh có 4 item (d22_wa10.jpg S3 & S5, d22_wa12.jpg S5, d22_wa13.jpg S5), đều là vật rời đủ kích thước và 0 cảnh báo R_SMALL_ITEM.",Nguyễn Đức Cường
+7,Box ôm phần nhìn thấy và occluded đúng?,yes,"0 lỗi hình học E_BBOX trên 38 box; 18/19 person và 10/15 child_seat không bị che, các ca che khuất (d22_wa19.jpg person S5 và child_seat w17/w18/w20) đã gắn cờ occluded và soát lại theo review_log.csv.",Nguyễn Đức Cường
+8,Đã lưu và export XML đủ thuộc tính?,yes,"exports/before/{oms,pose}.xml và exports/after/{oms,pose}.xml · mỗi mốc đủ 20 ảnh OMS (38 box) và 8 ảnh Pose (8 skeleton) đúng ca class-a định dạng CVAT 1.1 · checker after: 0 ERROR, 7 R_PENDING · đã strip-metadata và qua verify-submission.",Nguyễn Bá Duy

@@ -14,32 +14,39 @@ Nhóm dùng camera hàng sau của Renault Zoe trong SVIRO, ảnh RGB tổng h�
 
 ## Before/after và ca khó
 
-Điền số từ `reports/before/summary.json`, `reports/after/summary.json` hoặc `reports/compare/compare.json`. Đếm ảnh OMS và Pose trong từng XML; `n_images` của checker là số ảnh duy nhất sau khi chuẩn hóa chung.
+Số liệu trích trực tiếp từ `reports/before/summary.json`, `reports/after/summary.json` và `reports/compare/compare.json`. Đếm ảnh OMS và Pose trực tiếp trong từng XML xuất từ CVAT (`CVAT for images 1.1`).
 
-Mốc tham khảo từ prelabel phát kèm gói gồm 10 ảnh, 19 box, 3 `ERROR` và 1 `REVIEW`. Cột `Before` bên dưới lấy từ lần export đầu của nhóm trên toàn bộ task chính.
+Mốc tham khảo từ prelabel phát kèm gói (`work_noisy.xml`) gồm 10 ảnh, 19 box, 3 `ERROR` và 1 `REVIEW`. Cột `Before` bên dưới là lần export đầu tiên của nhóm trên toàn bộ task chính sau khi gán mới `w01`–`w10` và sửa prelabel `w11`–`w20`.
 
 | Chỉ số | Before | After |
 |---|---:|---:|
-| Số ảnh OMS trong `oms.xml` | | |
-| Số ảnh Pose trong `pose.xml` | | |
-| Số box (`n_boxes`) | | |
-| Số skeleton (`n_poses`) | | |
-| Lỗi schema/hình học (`n_error`) | | |
-| Cảnh báo cần review (`n_review`) | | |
+| Số ảnh OMS trong `oms.xml` | 20 | 20 |
+| Số ảnh Pose trong `pose.xml` | 8 | 8 |
+| Số box (`n_boxes`) | 38 | 38 |
+| Số skeleton (`n_poses`) | 8 | 8 |
+| Lỗi schema/hình học (`n_error`) | 0 | 0 |
+| Cảnh báo cần review (`n_review`) | 7 (3 `R_CHILD_REVIEW_FLAG`, 4 `R_PENDING`) | 7 (0 `R_CHILD_REVIEW_FLAG`, 7 `R_PENDING`) |
 
 | JPEG đúng ca, loại nhãn, seat/UID nếu có | Before và lượt độc lập | Căn cứ trên ảnh và người chốt | After / trạng thái review |
 |---|---|---|---|
-| | | | |
+| `d22_wa12.jpg`, OMS, `item` bên phải ảnh (`x=552..800`) | Bản chính trước review đổi lớp từ `person` sang `item` nhưng `seat` bị về mặc định `S3`. | Vật nằm hoàn toàn bên phải ảnh thuộc vùng ghế `S5` theo `zoe_rear_v1`. Nguyễn Bá Duy chốt. | Đã sửa `seat=S5` ở `after` (`fixed` trong `review_log.csv`). |
+| `d22_wa13.jpg` (`a227a59d85cedf62-b3`) & `d22_wa15.jpg` (`74ee075b719f8332-b1`), OMS, `person` `child` | Bản chính của Cường để `can_review=false` (`R_CHILD_REVIEW_FLAG`); bản độc lập của Hùng bật `can_review=true`. | Trẻ ngồi trong `child_seat` ở `S3` (`w13`) và `S5` (`w15`), cần bật `can_review=true` theo guideline. Nguyễn Bá Duy chốt. | Đã bật `can_review=true` ở `after`, hết `R_CHILD_REVIEW_FLAG` (`fixed`). |
+| `d22_wa04.jpg`, OMS, `person` `S3` (`7fceb871ac636a18-b2`) | Bản chính trước review để `can_review=false` (`R_CHILD_REVIEW_FLAG`). | Xác nhận trẻ ngồi `child_seat` ở `S3`. Phạm Mạnh Hùng chốt. | Đã bật `can_review=true` ở `after` (`fixed`). |
+| `d22_wa03.jpg`, Pose, `person` bên phải ảnh | Bản chính trước review đặt nhầm `seat=S3` cho skeleton người bên phải. | Người đủ scope Pose ngồi bên phải ảnh khớp box OMS `S5`. Nguyễn Đức Cường chốt. | Đã sửa `seat=S5` ở `after` (`fixed`). |
+| `d22_wa08.jpg`, OMS (`2e0451039b057f52-b2`) & Pose | OMS Hùng chính và Duy độc lập đồng thuận 100% (3 box); Pose Cường chính và Duy độc lập đồng thuận số người và ghế (`S3`, `S5`), chỉ khác 2–3 điểm bị che (`outside` vs `occluded`). | Hoàng Nhật Anh chốt OMS `w08`; Phạm Mạnh Hùng chốt Pose `w08`. | Giữ nguyên bản chính (`ignored`), cờ `R_PENDING` hợp lệ cho trẻ `S3`. |
 
-- Đối chiếu lượt hai — [Điền số ảnh OMS và Pose đã đối chiếu, điểm đồng thuận và bất đồng đáng kể. Nếu log chỉ có header, ghi kết quả trên toàn bộ mẫu gán đôi.]
-- Ca Pose chưa đủ scope — [Điền JPEG, seat/người, số điểm visible, mốc đầu và lý do xử lý. Nếu sau khi kiểm đủ 8 ảnh không có ca như vậy, ghi kết quả đã kiểm.]
+- Đối chiếu lượt hai — Đã đối chiếu đủ **5 ảnh OMS độc lập** (`w08`, `w11`, `w13`, `w15`, `w17`) và **3 ảnh Pose độc lập** (`w08`, `w13`, `w20`). Trên cả 5 ảnh OMS, hai lượt đồng thuận 100% về số đối tượng, lớp, `seat`, `age` và `belt`; 2 bất đồng thuộc tính `can_review` ở `w13`, `w15` đã sửa sang `true` ở `after`, còn chênh cờ `occluded` trên `child_seat` ở `w17` đã xem ảnh và ghi nhận trong `review_log.csv`. Trên cả 3 ảnh Pose, hai lượt đồng thuận 100% về số người đủ scope và `seat`, chỉ khác nhỏ ở trạng thái 1–3 điểm bị che khuất (`outside` so với `occluded`).
+- Ca Pose chưa đủ scope — Đã kiểm toàn bộ người trên đủ 8 ảnh Pose:
+  - `d22_wa03.jpg`: người ở ghế `S3` bị che khuất nặng, không đủ điều kiện scope Pose (không đủ 6 điểm visible / mốc đầu) nên chỉ gán 1 skeleton cho người ở `S5` (12 visible).
+  - `d22_wa05.jpg`: chỉ có `child_seat` trống, không có `person` nên 0 skeleton (vẫn giữ thẻ `<image>` trong `pose.xml`).
+  - `d22_wa09.jpg`: người ở `S5` có 7 điểm visible và đủ mốc đầu nên đạt ngưỡng ≥ 6 visible và đã gán đủ 17 điểm (7 visible, 10 outside).
 
 ## QC và quyết định bàn giao
 
 - Bằng chứng — [Phiếu QC 8 mục](../../qc/qc_form.csv) · [Review log](../../qc/review_log.csv)
-- Vấn đề còn mở và người phụ trách — [Điền theo kết quả QC và log sau khi soát ảnh.]
-- Quyết định nhóm đề xuất — [Điền Release, Hold hoặc Rework sau review.]
-- Căn cứ — [Tóm tắt kết quả trên ảnh, phạm vi hai lượt, trường hợp trẻ/belt/Pose và kết quả checker. Với Hold hoặc Rework, ghi phần cần làm lại và điều kiện kiểm lại.]
+- Vấn đề còn mở và người phụ trách — Không còn lỗi `ERROR` hay `R_CHILD_REVIEW_FLAG` mở. Toàn bộ 7 cảnh báo `R_PENDING` ở bản `after` tương ứng đúng 7 box `age=child` (`w04`, `w08`, `w13`, `w15`, `w17`, `w18`, `w20`) đã được reviewer xác nhận giữ `can_review=true` trong `review_log.csv`.
+- Quyết định nhóm đề xuất — **Release**
+- Căn cứ — Toàn bộ 20 ảnh OMS (38 box: 19 `person`, 15 `child_seat`, 4 `item`) và 8 ảnh Pose (8 skeleton 17 điểm) đều đã được gán, kiểm chéo 100%, đối chiếu đủ 5 ảnh OMS + 3 ảnh Pose độc lập và sửa dứt điểm 5 lỗi phát hiện ở CP3 (`w03` Pose seat, `w04`/`w13`/`w15` `can_review`, `w12` item seat). Checker bản `after` đạt `0 ERROR` (`--fail-on-confirmed-errors` pass), 8/8 mục QC đạt `yes` có bằng chứng và người kiểm, đã `strip-metadata` và qua `verify-submission`.
 
 Rubric giao Coach đối chiếu OMS với gold riêng của ca để tính tỷ lệ lỗi box và độ chính xác thuộc tính. Báo cáo nhóm ghi số checker và bằng chứng review. [Rubric bàn giao](../../RUBRIC.md#release-hold-và-rework)
 
@@ -58,4 +65,4 @@ $labPython = '.\.venv\Scripts\python.exe'
 & $labPython -m oms_lab verify-submission
 ```
 
-Nguồn soạn thảo gồm đề bài, guideline, rubric và mã checker của starter. Codex hỗ trợ lập kế hoạch và chuẩn bị biểu mẫu. Nhóm ghi thêm nguồn và mã ngoài nếu có dùng, đồng thời chịu trách nhiệm xác nhận các nhãn và bằng chứng thực tế. [Quy tắc lab](../../RULES.md)
+Nguồn soạn thảo gồm đề bài, guideline, rubric và mã checker của starter. Trợ lý AI hỗ trợ tự động hóa thao tác CVAT API, chạy checker và tổng hợp biểu mẫu; các thành viên trực tiếp gán nhãn trên ảnh, đối chiếu và xác nhận toàn bộ nhãn và bằng chứng thực tế. [Quy tắc lab](../../RULES.md)
