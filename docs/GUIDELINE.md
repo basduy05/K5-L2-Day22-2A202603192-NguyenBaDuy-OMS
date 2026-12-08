@@ -54,6 +54,13 @@ Scope: ít nhất 6/17 điểm visible, và có ít nhất một mốc đầu (I
 
 Skeleton mang thêm thuộc tính `seat` để nối với box. Không dùng `shape_id` của CVAT làm khóa giữa hai task.
 
+## Tự soát trước khi lưu job
+
+- Quét toàn ảnh từ trái sang phải, gồm vùng giữa và sàn. Với ảnh prelabel, đếm lại đối tượng từ JPEG trước khi so từng box có sẵn. Xem kỹ trẻ bị che khuất và ghế trẻ em trống.
+- Kiểm từng thuộc tính mặc định trong CVAT. Với `person`, nhìn hông để chọn ghế, ghi dấu hiệu xác định tuổi và nhìn vùng vai–hông để chốt belt. Khi không đủ bằng chứng về belt, dùng `unknown` và ghi lý do lúc review.
+- Với ảnh Pose, kiểm từng người có box, kể cả trẻ. Ghi số điểm visible và mốc đầu ở ca sát ngưỡng. Với `outside`, dùng cờ outside của điểm trong CVAT. Với hai người cùng seat, dùng vị trí hoặc đặc điểm trong ảnh để xác định skeleton đang đối chiếu.
+- Khi đưa ca cho reviewer, ghi JPEG gốc, đối tượng, seat, lý do và UID nếu tra từ checker. Nếu ảnh thiếu box hoặc thiếu skeleton, mô tả vị trí để người kiểm tìm được. [Cách ghi bằng chứng](KE_HOACH_NHOM.md#4-cách-ghi-bằng-chứng-và-quyết-định-bàn-giao)
+
 ## Phiếu QC 4
 
 Trả lời yes / no / N/A, có ảnh và id làm bằng chứng.

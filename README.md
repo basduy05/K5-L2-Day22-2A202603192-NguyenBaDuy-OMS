@@ -4,6 +4,8 @@ Lab K5 L2–L3 về gán nhãn hệ thống giám sát người ngồi trong xe 
 
 Nhóm thực hành gán box, thuộc tính ghế và pose 17 điểm trong CVAT. Nhóm dùng bản gán độc lập, phiếu QC và kết quả trước/sau review để quyết định Release, Hold hoặc Rework.
 
+Nhóm Nguyễn Bá Duy, Hoàng Nhật Anh, Phạm Mạnh Hùng và Nguyễn Đức Cường bắt đầu từ [kế hoạch nhóm 4 người](docs/KE_HOACH_NHOM.md) và [hướng dẫn thao tác CVAT trên PowerShell](docs/VAN_HANH_CVAT.md).
+
 Bắt đầu bằng [fork và clone](STUDENT_LAB.md#bước-0--fork-và-clone). Nộp URL fork public của nhóm theo [hướng dẫn nộp bài](SUBMISSION.md#tên-repo-nộp).
 
 | Tài liệu | Việc |

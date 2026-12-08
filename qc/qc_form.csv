@@ -1,0 +1,9 @@
+item,question,answer,evidence,reviewer
+1,Mọi person kể cả trẻ đã có box?,,,Phạm Mạnh Hùng
+2,Mọi child_seat kể cả ghế trống đã có box?,,,Hoàng Nhật Anh
+3,Seat đúng seat map và trùng ghế có lý do?,,,Nguyễn Đức Cường
+4,Age có căn cứ và ca nghi trẻ đã can_review?,,,Phạm Mạnh Hùng
+5,Belt khớp bằng chứng nhìn thấy?,,,Hoàng Nhật Anh
+6,Item đủ cỡ và không phải bộ phận xe?,,,Nguyễn Đức Cường
+7,Box ôm phần nhìn thấy và occluded đúng?,,,Nguyễn Đức Cường
+8,Đã lưu và export XML đủ thuộc tính?,,,Nguyễn Bá Duy
