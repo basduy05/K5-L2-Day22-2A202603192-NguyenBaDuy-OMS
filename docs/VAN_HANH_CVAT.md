@@ -16,7 +16,7 @@ $labPython = '.\.venv\Scripts\python.exe'
 
 Nếu máy chỉ có launcher `py`, dùng `py -3 -m venv .venv`. Dòng gán `$labPython` cần chạy lại khi mở terminal mới. `preflight` kiểm môi trường và starter cục bộ. Kiểm quyền CVAT và gói ảnh ở các bước riêng bên dưới. [Cài đặt trong README](../README.md#cài-và-kiểm-tra)
 
-Giải nén ZIP Coach phát **ngoài thư mục fork**. Dòng `$labPack` bên dưới là ví dụ cho ca sáng. Sửa thành đường dẫn thư mục thực tế chứa `data/`, dùng gói `class-b-student` nếu học ca chiều. [Lấy ảnh của lớp](../STUDENT_LAB.md#lấy-ảnh-của-lớp)
+Gói `class-a-student.zip` của ca sáng đã cài trên máy của Duy. Trên máy khác, giải nén ZIP **ngoài thư mục fork** và sửa `$labPack` thành đường dẫn thư mục thực tế chứa `data/`. [Lấy ảnh của lớp](../STUDENT_LAB.md#lấy-ảnh-của-lớp)
 
 ```powershell
 $labPack = '..\class-a-student'
@@ -30,13 +30,15 @@ $workRows | Where-Object pose_required | Sort-Object file_name | Select-Object f
 
 ## 2. Tạo task và phân job
 
-| Task | JPEG gốc | Labels → Raw | Segment / overlap | Ai gán |
-|---|---|---|---|---|
-| OMS chính | `w01`–`w20` | [OMS labels](../config/cvat_oms_labels.json) | 5 / 0 | Nhật Anh, Hùng, Cường, Duy theo thứ tự 4 job |
-| Pose chính | `w01`, `w03`, `w04`, `w05`, `w08`, `w09`, `w13`, `w20` | [Pose labels](../config/cvat_pose_labels.json) | 4 / 0 | Nhật Anh job 1, Cường job 2 |
-| OMS độc lập · Duy | `w08` | OMS labels | 1 / 0 | Duy |
-| OMS độc lập · Hùng | `w11`, `w13`, `w15`, `w17` | OMS labels | 4 / 0 | Hùng |
-| Pose độc lập | `w08`, `w13`, `w20` | Pose labels | 3 / 0 | Duy |
+Trên máy Duy, chọn JPEG từ năm thư mục đã kiểm mã băm dưới `work/cvat_upload/`. Trên máy mới, dùng `data/images/` sau khi cài ZIP và chọn ảnh theo bảng. Giữ nguyên tên `d22_waNN.jpg`.
+
+| Task | JPEG của `class-a` | Thư mục dưới `work/cvat_upload/` | Labels → Raw | Segment / overlap | Ai gán |
+|---|---|---|---|---|---|
+| OMS chính | `d22_wa01.jpg`–`d22_wa20.jpg` | `oms-main/` | [OMS labels](../config/cvat_oms_labels.json) | 5 / 0 | Nhật Anh, Hùng, Cường, Duy theo thứ tự 4 job |
+| Pose chính | `d22_wa01.jpg`, `d22_wa03.jpg`, `d22_wa04.jpg`, `d22_wa05.jpg`, `d22_wa08.jpg`, `d22_wa09.jpg`, `d22_wa13.jpg`, `d22_wa20.jpg` | `pose-main/` | [Pose labels](../config/cvat_pose_labels.json) | 4 / 0 | Nhật Anh job 1, Cường job 2 |
+| OMS độc lập · Duy | `d22_wa08.jpg` | `oms-independent-duy/` | OMS labels | 1 / 0 | Duy |
+| OMS độc lập · Hùng | `d22_wa11.jpg`, `d22_wa13.jpg`, `d22_wa15.jpg`, `d22_wa17.jpg` | `oms-independent-hung/` | OMS labels | 4 / 0 | Hùng |
+| Pose độc lập · Duy | `d22_wa08.jpg`, `d22_wa13.jpg`, `d22_wa20.jpg` | `pose-independent-duy/` | Pose labels | 3 / 0 | Duy |
 
 1. Dùng workspace CVAT của lớp và tên task có mã ca, tên nhóm, loại nhãn và dấu hiệu nhận biết lượt độc lập. Duy hoặc Coach tạo task từ JPEG gốc, giữ thứ tự tăng dần theo tên và đọc lại khoảng ảnh của mỗi job. Nếu thứ tự khác, chỉnh task trước khi gán để đúng phạm vi.
 2. Chỉ ở **OMS chính**, chọn **Actions → Upload annotations → CVAT 1.1**, tải `data/prelabels/work_noisy.xml` lên một lần trước khi giao gán. Mở `w11` kiểm box và thuộc tính. Mở `w01` kiểm ảnh vẫn trống. Giữ các task còn lại trống lúc bắt đầu.

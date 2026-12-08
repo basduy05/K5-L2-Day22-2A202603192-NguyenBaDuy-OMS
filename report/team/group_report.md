@@ -6,15 +6,17 @@ Nhóm dùng camera hàng sau của Renault Zoe trong SVIRO, ảnh RGB tổng h�
 
 | Thông tin | Giá trị |
 |---|---|
-| Level, ca, mã gói đã dùng | [Điền sau khi xác nhận với LMS/Coach.] |
+| Level, ca, mã gói đã dùng | L2 theo tên repo, ca sáng theo gói `class-a-student.zip` (`class-a`). |
 | Phạm vi OMS theo đề | 20 ảnh, gồm `w01`–`w10` vẽ mới và `w11`–`w20` sửa prelabel. |
 | Phạm vi Pose theo đề | `w01`, `w03`, `w04`, `w05`, `w08`, `w09`, `w13`, `w20`. |
 | Phạm vi gán độc lập theo đề | OMS `w08`, `w11`, `w13`, `w15`, `w17`. Pose `w08`, `w13`, `w20`. |
-| Manifest gói nộp | `qc/pack_manifest.jsonl` do `install-pack` sinh từ gói của ca. |
+| Manifest gói nộp | [Manifest gói `class-a`](../../qc/pack_manifest.jsonl). `install-pack` đã kiểm SHA-256 của 20 JPEG `d22_wa01.jpg`–`d22_wa20.jpg`. Tất cả ảnh có kích thước 960 × 640. |
 
 ## Before/after và ca khó
 
 Điền số từ `reports/before/summary.json`, `reports/after/summary.json` hoặc `reports/compare/compare.json`. Đếm ảnh OMS và Pose trong từng XML; `n_images` của checker là số ảnh duy nhất sau khi chuẩn hóa chung.
+
+Mốc tham khảo từ prelabel phát kèm gói gồm 10 ảnh, 19 box, 3 `ERROR` và 1 `REVIEW`. Cột `Before` bên dưới lấy từ lần export đầu của nhóm trên toàn bộ task chính.
 
 | Chỉ số | Before | After |
 |---|---:|---:|

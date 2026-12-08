@@ -7,11 +7,13 @@
 | Việc | Người phụ trách | Hoàn tất khi |
 |---|---|---|
 | Tên nhóm, level, hạn nộp theo GMT+7, mục LMS và quyền fork | Nguyễn Bá Duy | Cập nhật [TEAM.md](../TEAM.md) và báo lại cho nhóm. Level L2, URL `origin` và MSSV của Duy được điền tạm theo tên/cấu hình repo hiện tại. Xác nhận URL public và tên fork theo quy ước trên [trang nộp](../SUBMISSION.md#tên-repo-nộp). |
-| Ca và gói đề | Duy, với Coach | Ca sáng dùng `class-a-student.zip`, ca chiều dùng `class-b-student.zip`. Mã `w08` tương ứng `d22_wa08.jpg` hoặc `d22_wb08.jpg`. Dùng một ca xuyên suốt. |
+| Ca và gói đề | Duy | Đã cài `class-a-student.zip` của ca sáng. Mã `w08` trong bảng là `d22_wa08.jpg`. Dùng tiền tố `d22_wa` xuyên suốt các task, XML và bằng chứng. [Manifest](../qc/pack_manifest.jsonl) |
 | Danh sách và quyền CVAT | Cả nhóm | Mỗi người xác nhận MSSV, đăng nhập và thử mở job được giao. Duy hoặc Coach thử quyền tạo task, import và export ở cấp task. |
 | Chỗ lưu nội bộ | Duy | Thống nhất cách gửi bản gán độc lập trong workspace lớp hoặc kênh nội bộ được lớp cho phép. Dùng `work/` để lưu bản nháp cục bộ. |
 
 Mở [hướng dẫn thao tác và lệnh PowerShell](VAN_HANH_CVAT.md) trong suốt buổi lab. Nếu CVAT thiếu quyền, báo Coach trong CP1 với tên task, việc cần làm và lỗi đã che thông tin tài khoản. Cả nhóm tiếp tục calibration trong lúc chờ. [Quy tắc lab](../RULES.md)
+
+Duy dùng [hướng dẫn riêng theo từng checkpoint](HUONG_DAN_NGUYEN_BA_DUY.md) để theo dõi việc tự gán, review, xuất XML và nộp.
 
 ## 2. Phân công gán lần đầu và kiểm chéo
 
@@ -59,7 +61,7 @@ Các reviewer kiểm toàn bộ ảnh trong job được giao và gửi nhận x
 
 | Mốc | Thời lượng | Việc của nhóm | Điều kiện chuyển tiếp |
 |---|---:|---|---|
-| CP1 · Chuẩn bị | 0–20′ | Duy cài gói và tạo task chính; Cường hỗ trợ kiểm thứ tự ảnh, nhãn và prelabel; Nhật Anh mở ảnh calibration; Hùng chuẩn bị phạm vi task gán độc lập. | Đúng ca, đủ 20/8 ảnh, job có đúng người, mở được prelabel trên `w11`. |
+| CP1 · Chuẩn bị | 0–20′ | Duy mở các thư mục ảnh đã chuẩn bị trên máy và tạo task chính. Cường kiểm thứ tự ảnh, nhãn và prelabel. Nhật Anh mở ảnh calibration. Hùng chuẩn bị task gán độc lập theo bảng ảnh ca sáng. | Đúng ca, đủ 20/8 ảnh, job có đúng người, mở được prelabel trên `w11`. |
 | CP1 · Calibration | 20–45′ | Cả nhóm xem cả 4 ảnh. Nhật Anh dẫn `c01`, Hùng `c02`, Cường `c03`, Duy `c04`. Chốt quy ước có căn cứ về S3/S4/S5, belt, ghế trẻ em và scope. | Mỗi người nhắc lại được quy tắc seat, một ca belt thiếu căn cứ và cách đánh dấu điểm outside. |
 | CP2 · Gán song song | 45–115′ | Nhật Anh và Cường làm cả hai loại nhãn theo job; Hùng ưu tiên `w06`–`w10` rồi 4 ảnh OMS độc lập; Duy ưu tiên `w16`–`w20` rồi `w08` OMS và 3 ảnh Pose độc lập. Chỉ báo tiến độ và vướng mắc, chưa mở bản của nhau. | Ảnh đã làm lưu trên CVAT, ảnh thiếu và trở ngại có người xử lý. |
 | CP2 · Tự soát và lưu mốc | 115–150′ | Đếm ảnh và soát thuộc tính, Pose 17 và các ảnh chưa xong. Duy export hai task chính. Duy và Hùng export lượt độc lập theo task/job được giao. | Có 2 XML chính trong `exports/before/` và đủ phạm vi lượt hai ở khu vực nội bộ. |
@@ -100,12 +102,12 @@ Trước khi nộp, đối chiếu đủ năm mục chấm chính. Seat map, man
 
 | Hồ sơ | Đã có sẵn | Việc phải hoàn tất khi làm lab |
 |---|---|---|
-| [TEAM.md](../TEAM.md) | Tên, vai trò, phạm vi, URL origin tham chiếu | Xác nhận level, ca, mã gói, tên nhóm, URL fork nộp và đủ 4 MSSV. |
+| [TEAM.md](../TEAM.md) | Tên, vai trò, phạm vi, gói ca sáng, URL origin tham chiếu | Xác nhận level, tên nhóm, URL fork nộp và đủ 4 MSSV. |
 | [Guideline](GUIDELINE.md) và [hướng dẫn vận hành](VAN_HANH_CVAT.md) | Quy tắc nhãn, task CVAT, lệnh PowerShell, cách xử lý lỗi | Làm calibration chung và ghi các quyết định quan sát vào ghi chú nội bộ. |
 | `exports/before/` và `exports/after/` | Tên file và quy trình đã chốt | Gán bằng tay, export từ task chính và chạy `strip-metadata`. Mỗi thư mục có `oms.xml` và `pose.xml`. |
 | [Phiếu QC](../qc/qc_form.csv) | 8 câu và người chốt dự kiến | Điền kết quả, bằng chứng và cập nhật người thực sự kiểm. |
 | [Review log](../qc/review_log.csv) | Header theo mẫu của đề | Ghi từng bất đồng, cảnh báo cần lý giải và các sửa đổi thực tế. |
-| `qc/pack_manifest.jsonl` | Lệnh cài sẽ tạo từ gói Coach phát | Cài đúng gói và giữ nguyên manifest sinh ra. |
+| [Manifest gói](../qc/pack_manifest.jsonl) | Đã sinh từ gói `class-a`, xác minh khớp nguyên bản trong ZIP | Giữ nguyên manifest. Trên máy mới, cài cùng gói để có JPEG và `work/images.jsonl`. |
 | [Báo cáo nhóm](../report/team/group_report.md) | Đủ bốn mục, dữ liệu chung, bảng đối chiếu, lệnh chạy lại | Điền kết quả before/after, ca khó, số QC và đề xuất quyết định. |
 | [Báo cáo cá nhân](../report/team/README.md) | 4 bản nháp theo tên và phần việc | Mỗi người xác nhận đóng góp, điền ca đã giải quyết, mã bằng chứng và đổi tên theo MSSV khi cần. |
 

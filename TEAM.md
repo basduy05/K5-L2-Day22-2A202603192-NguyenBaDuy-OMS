@@ -3,8 +3,8 @@
 ## Thông tin nhóm
 
 - Tên nhóm chính thức — [điền theo lớp]
-- Level và ca — L2 theo tên repo hiện tại. Xác nhận level trên LMS và điền ca sáng hoặc chiều.
-- Mã gói đề — [điền `class-a` hoặc `class-b` sau khi nhận gói từ Coach]
+- Level và ca — L2 theo tên repo hiện tại, ca sáng theo tài liệu trong gói. Đối chiếu level và hạn nộp trên LMS.
+- Mã gói đề — `class-a` (`class-a-student.zip`). Đã cài và kiểm SHA-256 cho 20 JPEG `d22_wa01.jpg` đến `d22_wa20.jpg`. [Manifest nộp](qc/pack_manifest.jsonl)
 - URL fork — [origin hiện tại](https://github.com/basduy05/K5-L2-Day22-2A202603192-NguyenBaDuy-OMS). Duy cập nhật nếu đổi tên hoặc đổi fork trước khi nộp.
 
 ## Thành viên

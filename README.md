@@ -55,7 +55,7 @@ Checker chạy cục bộ. Dùng CVAT đã được lớp cấp để tạo và 
 
 ## Ảnh
 
-Repo có 6 ảnh demo và 4 ảnh calibration. Làm theo [Lấy ảnh của lớp](STUDENT_LAB.md#lấy-ảnh-của-lớp) để cài 20 ảnh bài làm của ca mình.
+Repo có 6 ảnh demo và 4 ảnh calibration. Nhóm dùng gói `class-a` ca sáng, gồm 20 JPEG `d22_wa01.jpg`–`d22_wa20.jpg`. Trên máy đã cài gói, mở phần [tạo task và phân job](docs/VAN_HANH_CVAT.md#2-tạo-task-và-phân-job). Trên máy mới, lấy ZIP của lớp và cài theo [hướng dẫn](STUDENT_LAB.md#lấy-ảnh-của-lớp).
 
 ## Góp ý bài lab (30 giây)
 
